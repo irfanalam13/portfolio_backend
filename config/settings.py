@@ -97,16 +97,45 @@ SECRET_KEY = config("SECRET_KEY", default="dev-secret-key")
 if not DEBUG and SECRET_KEY == "dev-secret-key":
     raise RuntimeError("SECRET_KEY must be set via environment in production.")
 
-# LOGGING = {
-#     "version": 1,
-#     "handlers": {
-#         "console": {"class": "logging.StreamHandler"},
-#     },
-#     "root": {
-#         "handlers": ["console"],
-#         "level": "ERROR",
-#     },
-# }
+
+# =========================
+# LOGGING CONFIGURATION
+# =========================
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
+        "django.security": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+
+    "root": {
+        "handlers": ["console"],
+        "level": "ERROR",
+    },
+}
+
 INSTALLED_APPS = [
     "jazzmin",
     "django.contrib.admin",
